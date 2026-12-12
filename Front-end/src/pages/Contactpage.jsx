@@ -146,71 +146,72 @@ const translations = {
 
 const ContactHeroBanner = ({ t }) => (
   <section className="relative w-full min-h-[400px] sm:min-h-[460px] lg:min-h-[500px] bg-[#031e13] font-sans overflow-hidden border-y border-[#d4af37]/40">
-    <div className="absolute inset-y-0 right-0 w-full lg:w-2/3">
-      <img
-        src="https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=2000&auto=format&fit=crop"
-        alt="Grand Mosque"
-        className="w-full h-full object-cover"
-      />
+  <div className="absolute inset-0">
+    <img
+      src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUO_pCs3m8KD5XrE7KM4BWXa10JiHBbrLdaxUIKDIBKg&s=10"
+      alt="Grand Mosque"
+      className="w-full h-full object-fill"
+    />
 
+    {/* Soft & balanced dark overlay so text stays readable without heavy dark block */}
+    <div
+      className="absolute inset-0"
+      style={{
+        background:
+          "linear-gradient(to right, rgba(3,30,19,0.72) 0%, rgba(3,30,19,0.55) 50%, rgba(3,30,19,0.72) 100%)",
+      }}
+    />
+  </div>
+
+  <div className="absolute top-0 left-12 sm:left-24 lg:left-36 z-20 hidden sm:flex space-x-8 lg:space-x-12 pointer-events-none">
+    {[1, 2].map((item) => (
       <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "linear-gradient(to right, #031e13 0%, rgba(3,30,19,0.9) 38%, rgba(3,30,19,0.45) 68%, transparent 100%)",
-        }}
-      />
-    </div>
+        key={item}
+        className={`flex flex-col items-center ${
+          item === 2 ? "pt-14" : ""
+        }`}
+      >
+        <div className="w-[1.5px] h-28 bg-gradient-to-b from-[#d4af37]/40 to-[#ebd082]" />
 
-    <div className="absolute top-0 left-12 sm:left-24 lg:left-36 z-20 hidden sm:flex space-x-8 lg:space-x-12 pointer-events-none">
-      {[1, 2].map((item) => (
-        <div
-          key={item}
-          className={`flex flex-col items-center ${
-            item === 2 ? "pt-14" : ""
-          }`}
-        >
-          <div className="w-[1.5px] h-28 bg-gradient-to-b from-[#d4af37]/40 to-[#ebd082]" />
-
-          <div className="w-10 h-16 rounded-xl border-2 border-[#ebd082] bg-gradient-to-b from-amber-300/50 via-amber-400/80 to-amber-500/50 shadow-[0_0_25px_rgba(235,208,130,0.85)] flex items-center justify-center">
-            <div className="w-2.5 h-5 rounded-full bg-amber-100 blur-[1px]" />
-          </div>
+        <div className="w-10 h-16 rounded-xl border-2 border-[#ebd082] bg-gradient-to-b from-amber-300/50 via-amber-400/80 to-amber-500/50 shadow-[0_0_25px_rgba(235,208,130,0.85)] flex items-center justify-center">
+          <div className="w-2.5 h-5 rounded-full bg-amber-100 blur-[1px]" />
         </div>
-      ))}
+      </div>
+    ))}
+  </div>
+
+  <div className="relative z-30 max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 py-14 flex flex-col items-center justify-center text-center min-h-[400px] sm:min-h-[460px] lg:min-h-[500px]">
+    <div className="flex items-center space-x-3 mb-2">
+      <span className="w-12 sm:w-20 h-px bg-gradient-to-r from-transparent to-[#d4af37]" />
+
+      <FaMosque className="text-[#ebd082]" />
+
+      <span className="w-12 sm:w-20 h-px bg-gradient-to-l from-transparent to-[#d4af37]" />
     </div>
 
-    <div className="relative z-30 max-w-7xl mx-auto px-6 sm:px-12 lg:px-16 py-14 flex flex-col items-center justify-center text-center min-h-[400px] sm:min-h-[460px] lg:min-h-[500px]">
-      <div className="flex items-center space-x-3 mb-2">
-        <span className="w-12 sm:w-20 h-px bg-gradient-to-r from-transparent to-[#d4af37]" />
+    <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-serif font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#f6e29c] via-[#ebd082] to-[#c99b32] tracking-wide mb-3">
+      {t.hero}
+    </h1>
 
-        <FaMosque className="text-[#ebd082]" />
+    <p className="text-emerald-100/90 font-serif italic text-sm sm:text-base lg:text-lg max-w-md mb-8">
+      {t.heroText}
+    </p>
 
-        <span className="w-12 sm:w-20 h-px bg-gradient-to-l from-transparent to-[#d4af37]" />
-      </div>
+    <div className="inline-flex items-center space-x-2.5 bg-[#062b1c]/90 border border-[#d4af37]/80 rounded-full px-5 py-2 text-xs sm:text-sm shadow-lg">
+      <FaHome className="text-[#ebd082]" />
 
-      <h1 className="text-4xl sm:text-5xl lg:text-[3.75rem] font-serif font-bold text-transparent bg-clip-text bg-gradient-to-b from-[#f6e29c] via-[#ebd082] to-[#c99b32] tracking-wide mb-3">
-        {t.hero}
-      </h1>
+      <a href="/" className="text-amber-50 hover:text-[#ebd082]">
+        {t.home}
+      </a>
 
-      <p className="text-emerald-100/90 font-serif italic text-sm sm:text-base lg:text-lg max-w-md mb-8">
-        {t.heroText}
-      </p>
+      <FaChevronRight className="text-[#ebd082]/80 text-[10px]" />
 
-      <div className="inline-flex items-center space-x-2.5 bg-[#062b1c]/90 border border-[#d4af37]/80 rounded-full px-5 py-2 text-xs sm:text-sm shadow-lg">
-        <FaHome className="text-[#ebd082]" />
-
-        <a href="/" className="text-amber-50 hover:text-[#ebd082]">
-          {t.home}
-        </a>
-
-        <FaChevronRight className="text-[#ebd082]/80 text-[10px]" />
-
-        <span className="text-[#ebd082] font-semibold">
-          {t.contact}
-        </span>
-      </div>
+      <span className="text-[#ebd082] font-semibold">
+        {t.contact}
+      </span>
     </div>
-  </section>
+  </div>
+</section>
 );
 
 // ================= CONTACT FORM =================

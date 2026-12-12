@@ -41,7 +41,7 @@ const servicesList = [
 ];
 
 const mosqueImage =
-  "https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=2000&auto=format&fit=crop";
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTABssnbgWpRBKVM34XdiS6BEBWCPB-3aLii5Gp86yBtQ&s=10";
 
 const Appointmentpage = () => {
   const navigate = useNavigate();
@@ -364,7 +364,7 @@ const Appointmentpage = () => {
           <img
             src={mosqueImage}
             alt="Grand Mosque"
-            className="h-full w-full object-cover object-right"
+            className="h-full w-full object-fill"
           />
 
           <div

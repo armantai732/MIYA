@@ -1,5 +1,6 @@
-
 import Appointment from "../model/appointmentModel.js";
+
+const ALLOWED_STATUSES = ["Pending", "Confirmed", "Cancelled", "Completed"];
 
 // CREATE APPOINTMENT
 export const createAppointment = async (req, res) => {
@@ -14,16 +15,17 @@ export const createAppointment = async (req, res) => {
       timeSlot,
       message,
       agreeTerms,
+      amount,
+      paymentStatus,
+      paymentMethod,
+      razorpayOrderId,
+      razorpayPaymentId,
+      razorpaySignature,
+      status,
     } = req.body;
 
     // Required field validation
-    if (
-      !fullName ||
-      !mobileNumber ||
-      !service ||
-      !date ||
-      !timeSlot
-    ) {
+    if (!fullName || !mobileNumber || !service || !date || !timeSlot) {
       return res.status(400).json({
         success: false,
         message: "Please fill all required fields.",
@@ -37,6 +39,24 @@ export const createAppointment = async (req, res) => {
       });
     }
 
+    // Check whether payment is completed
+    const isPaymentDone =
+      paymentStatus === "Paid" ||
+      Boolean(razorpayPaymentId && String(razorpayPaymentId).trim());
+
+    const resolvedPaymentStatus = isPaymentDone
+      ? "Paid"
+      : paymentStatus === "Failed"
+      ? "Failed"
+      : "Pending";
+
+    // Payment ho gayi ho to status "Confirmed", warna request ka valid status ya "Pending"
+    const resolvedStatus = isPaymentDone
+      ? "Confirmed"
+      : ALLOWED_STATUSES.includes(status)
+      ? status
+      : "Pending";
+
     // Create appointment
     const appointment = await Appointment.create({
       fullName,
@@ -48,6 +68,13 @@ export const createAppointment = async (req, res) => {
       timeSlot,
       message,
       agreeTerms,
+      amount: Number(amount) || 0,
+      paymentStatus: resolvedPaymentStatus,
+      paymentMethod: paymentMethod || "Razorpay",
+      razorpayOrderId: razorpayOrderId || "",
+      razorpayPaymentId: razorpayPaymentId || "",
+      razorpaySignature: razorpaySignature || "",
+      status: resolvedStatus,
     });
 
     return res.status(201).json({
@@ -55,7 +82,6 @@ export const createAppointment = async (req, res) => {
       message: "Appointment booked successfully.",
       appointment,
     });
-
   } catch (error) {
     console.error("Create Appointment Error:", error);
 
@@ -65,7 +91,6 @@ export const createAppointment = async (req, res) => {
     });
   }
 };
-
 
 // GET ALL APPOINTMENTS
 export const getAllAppointments = async (req, res) => {
@@ -79,7 +104,6 @@ export const getAllAppointments = async (req, res) => {
       total: appointments.length,
       appointments,
     });
-
   } catch (error) {
     console.error("Get Appointments Error:", error);
 
@@ -89,7 +113,6 @@ export const getAllAppointments = async (req, res) => {
     });
   }
 };
-
 
 // GET SINGLE APPOINTMENT
 export const getAppointmentById = async (req, res) => {
@@ -109,7 +132,6 @@ export const getAppointmentById = async (req, res) => {
       success: true,
       appointment,
     });
-
   } catch (error) {
     console.error("Get Appointment Error:", error);
 
@@ -120,21 +142,13 @@ export const getAppointmentById = async (req, res) => {
   }
 };
 
-
 // UPDATE APPOINTMENT STATUS
 export const updateAppointmentStatus = async (req, res) => {
   try {
     const { id } = req.params;
     const { status } = req.body;
 
-    const allowedStatus = [
-      "Pending",
-      "Confirmed",
-      "Cancelled",
-      "Completed",
-    ];
-
-    if (!allowedStatus.includes(status)) {
+    if (!ALLOWED_STATUSES.includes(status)) {
       return res.status(400).json({
         success: false,
         message: "Invalid appointment status.",
@@ -159,7 +173,6 @@ export const updateAppointmentStatus = async (req, res) => {
       message: "Appointment status updated successfully.",
       appointment,
     });
-
   } catch (error) {
     console.error("Update Appointment Error:", error);
 
@@ -169,7 +182,6 @@ export const updateAppointmentStatus = async (req, res) => {
     });
   }
 };
-
 
 // DELETE APPOINTMENT
 export const deleteAppointment = async (req, res) => {
@@ -189,7 +201,6 @@ export const deleteAppointment = async (req, res) => {
       success: true,
       message: "Appointment deleted successfully.",
     });
-
   } catch (error) {
     console.error("Delete Appointment Error:", error);
 

@@ -32,7 +32,7 @@ const API_BASE = (
 // ================= IMAGES =================
 
 const mosqueImage =
-  "https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=2000&auto=format&fit=crop";
+  "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQuTyN47RCg9dGchUWJYIrwetHFVodlDmuyry_fGPLckQ&s=10";
 
 const quranImage =
   "https://images.unsplash.com/photo-1609599006353-e629aaabfeae?q=80&w=900&auto=format&fit=crop";

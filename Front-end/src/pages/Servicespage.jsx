@@ -426,7 +426,7 @@ function Servicespage() {
                     <div className="rounded-t-[160px] rounded-b-[24px] bg-gradient-to-b from-[#ebd082] via-[#b78b31] to-[#80601c] p-[5px] shadow-[0_15px_35px_rgba(3,30,19,0.18)]">
                       <div className="overflow-hidden rounded-t-[155px] rounded-b-[20px] border-[5px] border-[#fcf8ed]">
                         <img
-                          src="https://images.unsplash.com/photo-1564769625405-d9e0655ef958?q=80&w=900&auto=format&fit=crop"
+                          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR74_Qjtw2dgqWYVUqqeVkx8QsnAOaDKHBB1pByUvMzbw&s=10"
                           alt="Beautiful mosque architecture"
                           className="aspect-[3/4] w-full object-cover transition-transform duration-700 hover:scale-105"
                         />

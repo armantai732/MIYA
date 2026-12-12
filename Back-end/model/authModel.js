@@ -1,4 +1,3 @@
-
 import mongoose from "mongoose";
 
 const authSchema = new mongoose.Schema(
@@ -15,6 +14,18 @@ const authSchema = new mongoose.Schema(
       unique: true,
       lowercase: true,
       trim: true,
+    },
+
+    mobile: {
+      type: String,
+      required: [true, "Mobile number is required"],
+      trim: true,
+    },
+
+    address: {
+      type: String,
+      trim: true,
+      default: "",
     },
 
     password: {

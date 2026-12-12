@@ -474,7 +474,7 @@ const LatestArticlesSection = ({ t }) => {
       title: t.article2Title,
       date: t.article2Date,
       image:
-        "https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=800&auto=format&fit=crop",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS8mpgDdZcIG4lF1S-lmTNXVmPDRHznkSa1rBJhiMkw0Q&s=10",
       link: "#article-2",
     },
     {
@@ -482,7 +482,7 @@ const LatestArticlesSection = ({ t }) => {
       title: t.article3Title,
       date: t.article3Date,
       image:
-        "https://images.unsplash.com/photo-1514733670139-4d87a1941d55?q=80&w=800&auto=format&fit=crop",
+        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFt8M5PW514fnzqN40I6z9jDry1C5n-3IDNx9jY-U99Q&s=10",
       link: "#article-3",
     },
   ];

@@ -1,4 +1,3 @@
-
 import Razorpay from "razorpay";
 import crypto from "crypto";
 import Donation from "../model/donationModel.js";
@@ -45,8 +44,7 @@ export const createDonationOrder = async (req, res) => {
       email: email.trim().toLowerCase(),
       phone,
       amount: donationAmount,
-      frequency:
-        frequency === "Monthly" ? "Monthly" : "One Time",
+      frequency: frequency === "Monthly" ? "Monthly" : "One Time",
       paymentStatus: "Pending",
     });
 
@@ -132,15 +130,8 @@ export const verifyDonationPayment = async (req, res) => {
       .update(`${razorpay_order_id}|${razorpay_payment_id}`)
       .digest("hex");
 
-    const signatureBuffer = Buffer.from(
-      expectedSignature,
-      "hex"
-    );
-
-    const receivedBuffer = Buffer.from(
-      razorpay_signature,
-      "hex"
-    );
+    const signatureBuffer = Buffer.from(expectedSignature, "hex");
+    const receivedBuffer = Buffer.from(razorpay_signature, "hex");
 
     if (
       signatureBuffer.length !== receivedBuffer.length ||
@@ -168,6 +159,83 @@ export const verifyDonationPayment = async (req, res) => {
     return res.status(500).json({
       success: false,
       message: "Payment verification failed.",
+    });
+  }
+};
+
+// GET ALL DONATIONS (FOR ADMIN)
+export const getAllDonations = async (req, res) => {
+  try {
+    const { paymentStatus, frequency, search } = req.query;
+    const filter = {};
+
+    if (paymentStatus && paymentStatus !== "All") {
+      filter.paymentStatus = paymentStatus;
+    }
+
+    if (frequency && frequency !== "All") {
+      filter.frequency = frequency;
+    }
+
+    if (search && search.trim()) {
+      const regex = new RegExp(search.trim(), "i");
+      filter.$or = [
+        { fullName: regex },
+        { email: regex },
+        { phone: regex },
+        { razorpayPaymentId: regex },
+        { razorpayOrderId: regex },
+      ];
+    }
+
+    const donations = await Donation.find(filter)
+      .select("-razorpaySignature")
+      .sort({ createdAt: -1 });
+
+    const totalPaidAmount = donations
+      .filter((item) => item.paymentStatus === "Paid")
+      .reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
+
+    return res.status(200).json({
+      success: true,
+      total: donations.length,
+      totalPaidAmount,
+      donations,
+    });
+  } catch (error) {
+    console.error("Get all donations error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch donations.",
+    });
+  }
+};
+
+// GET SINGLE DONATION BY ID
+export const getDonationById = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const donation = await Donation.findById(id).select("-razorpaySignature");
+
+    if (!donation) {
+      return res.status(404).json({
+        success: false,
+        message: "Donation not found.",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      donation,
+    });
+  } catch (error) {
+    console.error("Get donation by ID error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Failed to fetch donation.",
     });
   }
 };

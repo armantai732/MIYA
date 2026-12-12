@@ -475,11 +475,15 @@ function Aboutpage() {
                         className="w-full h-full bg-gradient-to-b from-[#082e1d] to-[#031910] overflow-hidden flex items-end justify-center relative"
                         style={{
                           clipPath:
-                            'polygon(0% 100%, 0% 25%, 15% 12%, 35% 3%, 50% 0%, 65% 3%, 85% 12%, 100% 25%, 100% 100%)',
-                          borderRadius: '0 0 1.4rem 1.4rem',
+                            "polygon(0% 100%, 0% 25%, 15% 12%, 35% 3%, 50% 0%, 65% 3%, 85% 12%, 100% 25%, 100% 100%)",
+                          borderRadius: "0 0 1.4rem 1.4rem",
                         }}
                       >
-                        <FaUserTie className="w-full h-4/5 text-[#e5d4a1]/90 object-cover" />
+                        <img
+                          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR74_Qjtw2dgqWYVUqqeVkx8QsnAOaDKHBB1pByUvMzbw&s=10"
+                          alt="Profile"
+                          className="w-full h-full object-cover object-top"
+                        />
                       </div>
                     </div>
 

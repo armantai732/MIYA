@@ -328,7 +328,7 @@ const AppLayout = () => {
             path="/admindashboard"
             element={
               <RoleProtectedRoute allowedRole="admin">
-                <AdminDashboard />
+                <AdminDashboard  />
               </RoleProtectedRoute>
             }
           />

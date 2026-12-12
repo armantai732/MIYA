@@ -213,9 +213,9 @@ function Knowledgepage() {
 
   const articlesImages = [
     'https://images.unsplash.com/photo-1609599006353-e629aaabfeae?q=80&w=800&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1542810634-71277d95dcbb?q=80&w=800&auto=format&fit=crop',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRCOyhlADya34yvRBwsSuK7bR6GtINdrMvNIfvTbtHAiQ&s=10',
     'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?q=80&w=800&auto=format&fit=crop',
-    'https://images.unsplash.com/photo-1564769625405-d9e0655ef958?q=80&w=800&auto=format&fit=crop',
+    'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJyyzTE2F-zez5nXrjNTDHPKr91BVFOfyRhFSFNjLO0Q&s=10',
   ];
 
   const articlesLinks = [

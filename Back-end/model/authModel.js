@@ -18,7 +18,6 @@ const authSchema = new mongoose.Schema(
 
     mobile: {
       type: String,
-      required: [true, "Mobile number is required"],
       trim: true,
     },
 

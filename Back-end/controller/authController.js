@@ -9,10 +9,10 @@ export const register = async (req, res) => {
     const { username, email, mobile, address, password } = req.body;
 
     // Validation
-    if (!username || !email || !mobile || !password) {
+    if (!username || !email  || !password) {
       return res.status(400).json({
         success: false,
-        message: "Username, email, mobile and password are required",
+        message: "Username, email and password are required",
       });
     }
 
